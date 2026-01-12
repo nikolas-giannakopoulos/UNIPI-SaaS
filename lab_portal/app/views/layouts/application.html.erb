@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Lab Portal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Lab Portal">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="chat-popup" 
+        data-chat-popup-unread-url-value="<%= conversation_path(current_user.last_unread_conversation_id) if user_signed_in? && current_user.last_unread_conversation_id %>">
+    <%= turbo_stream_from "notifications_#{current_user.id}" if user_signed_in? %>
+    <% if user_signed_in? %>
+      <header class="navbar">
+        <div class="container">
+          <div class="navbar-brand">
+            <%= link_to "Lab Portal", root_path, class: "logo" %>
+          </div>
+          
+          <nav class="navbar-menu">
+            <%= link_to "Posts", posts_path, class: "nav-link" %>
+            <%= link_to "Messages", conversations_path, class: "nav-link" %>
+            <%= link_to "Contacts", friendships_path, class: "nav-link" %>
+            <%= link_to "People", users_path, class: "nav-link" %>
+          </nav>
+
+          <div class="navbar-actions">
+            <!-- Notifications Dropdown -->
+            <div class="dropdown notifications-dropdown">
+              <button class="btn-icon" id="notifications-btn">
+                🔔
+                <% if current_user.notifications.unread.any? %>
+                  <span class="badge" id="notification_count" data-turbo-stream-target="notification_count">
+                    <%= current_user.notifications.unread.count %>
+                  </span>
+                <% end %>
+              </button>
+              <div class="dropdown-menu" id="notifications" data-turbo-stream-target="notifications">
+                <div class="dropdown-header">
+                  <h4>Notifications</h4>
+                  <% if current_user.notifications.unread.any? %>
+                    <%= button_to "Mark all read", mark_all_as_read_notifications_path, method: :patch, class: "btn-link text-sm", data: { turbo_frame: "_top" } %>
+                  <% end %>
+                </div>
+                <div class="notifications-list">
+                  <% current_user.notifications.recent.limit(10).each do |notification| %>
+                    <%= render "notifications/notification", notification: notification %>
+                  <% end %>
+                  <% if current_user.notifications.none? %>
+                    <p class="text-muted text-center py-4">No notifications yet</p>
+                  <% end %>
+                </div>
+                <%= link_to "View all notifications", notifications_path, class: "dropdown-footer" %>
+              </div>
+            </div>
+
+            <!-- User Menu -->
+            <div class="dropdown user-dropdown">
+              <button class="user-btn" id="profile-btn">
+                <span class="avatar-placeholder"><%= current_user.name.first %></span>
+              </button>
+              <div class="dropdown-menu" id="profile-menu">
+                <div class="dropdown-header">
+                  <strong><%= current_user.name %></strong>
+                  <small class="text-muted"><%= current_user.email %></small>
+                </div>
+                <%= link_to "My Profile", user_path(current_user), class: "dropdown-item" %>
+                <div class="dropdown-divider"></div>
+                <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    <% end %>
+
+    <!-- Flash Messages -->
+    <% if notice || alert %>
+      <div class="flash-messages">
+        <div class="container">
+          <% if notice %>
+            <div class="alert alert-success">
+              <%= notice %>
+            </div>
+          <% end %>
+          <% if alert %>
+            <div class="alert alert-danger">
+              <%= alert %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p></p>
+      </div>
+    </footer>
+
+    <% if user_signed_in? %>
+      <div id="chat-popup" class="chat-popup-container" data-chat-popup-target="container" style="display: none;">
+        <div class="chat-popup-header" data-action="click->chat-popup#toggleMinimize">
+          <h4 data-chat-popup-target="title">Chat</h4>
+          <div class="header-actions">
+            <button class="minimize-chat" data-action="click->chat-popup#toggleMinimize">&minus;</button>
+            <button class="close-chat" data-action="click->chat-popup#close">&times;</button>
+          </div>
+        </div>
+        <div class="chat-popup-body" data-chat-popup-target="content">
+          <!-- Content will be loaded dynamically -->
+        </div>
+      </div>
+    <% end %>
+  </body>
+</html>
+

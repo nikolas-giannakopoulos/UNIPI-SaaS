@@ -1,0 +1,8 @@
+<%= turbo_stream.replace "new_message" do %>
+  <%= form_with model: [@conversation, Message.new], id: "new_message", data: { turbo: true } do |f| %>
+    <div class="input-group">
+      <%= f.text_area :content, rows: 2, class: "form-control", placeholder: "Type a message...", required: true %>
+      <%= f.submit "Send", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+<% end %>

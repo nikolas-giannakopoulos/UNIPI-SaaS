@@ -1,0 +1,37 @@
+<div class="container py-5">
+  <div class="post-detail">
+    <div class="post-header mb-4">
+      <div class="post-author">
+        <span class="avatar-placeholder-md"><%= @post.user.name.first %></span>
+        <div>
+          <h5><%= link_to @post.user.name, user_path(@post.user) %></h5>
+          <small class="text-muted">Posted <%= time_ago_in_words(@post.created_at) %> ago</small>
+        </div>
+      </div>
+      <% if @post.user == current_user %>
+        <div>
+          <%= link_to "Edit", edit_post_path(@post), class: "btn btn-primary" %>
+          <%= button_to "Delete", post_path(@post), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+        </div>
+      <% end %>
+    </div>
+
+    <h1 class="mb-3"><%= @post.title %></h1>
+    
+    <% if @post.categories.any? %>
+      <div class="mb-4">
+        <% @post.categories.each do |category| %>
+          <%= link_to category.name, posts_path(category_id: category.id), class: "badge badge-primary badge-lg" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="post-content">
+      <%= simple_format(@post.content) %>
+    </div>
+
+    <div class="mt-5">
+      <%= link_to "← Back to Posts", posts_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+</div>

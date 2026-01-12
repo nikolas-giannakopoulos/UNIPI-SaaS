@@ -1,0 +1,102 @@
+<div class="container-fluid messaging-layout">
+  <div class="row">
+    <!-- Conversations Sidebar -->
+    <div class="col-md-4 conversations-sidebar">
+      <div class="sidebar-header">
+        <h3>Messages</h3>
+        <button class="btn btn-sm btn-primary" onclick="document.getElementById('newMessageModal').style.display='block'">
+          + New Message
+        </button>
+      </div>
+
+      <div class="conversations-list">
+        <% if @conversations.any? %>
+          <% @conversations.each do |conversation| %>
+            <a href="<%= conversation_path(conversation) %>" class="conversation-item <%= 'active' if conversation == @conversation %>" data-action="click->chat-popup#open">
+              <div class="conversation-avatar">
+                <% if conversation.is_group? %>
+                  👥
+                <% else %>
+                  <% other_user = conversation.other_user(current_user) %>
+                  <span class="avatar-placeholder-sm"><%= other_user&.name&.first || '?' %></span>
+                <% end %>
+              </div>
+              <div class="conversation-info">
+                <h5><%= conversation.is_group? ? conversation.name : conversation.other_user(current_user)&.name %></h5>
+                <% if conversation.last_message %>
+                  <p class="text-muted"><%= truncate(conversation.last_message.content, length: 30) %></p>
+                <% end %>
+              </div>
+            </a>
+          <% end %>
+        <% else %>
+          <p class="text-muted text-center py-4">No conversations yet</p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="col-md-8 conversation-empty">
+      <div class="empty-state text-center">
+        <h4>Select a conversation to start messaging</h4>
+        <p class="text-muted">Or click "New Message" to start a conversation with your friends</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Message Modal -->
+<div id="newMessageModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
+  <div style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 8px; width: 90%; max-width: 500px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <h3>New Message</h3>
+      <button onclick="document.getElementById('newMessageModal').style.display='none'" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+    </div>
+
+    <%= form_with url: conversations_path, method: :post, data: { turbo: false } do |f| %>
+      <p style="margin-bottom: 1rem; color: #666;">Select one or more friends to message:</p>
+      
+      <div style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem;">
+        <% if current_user.friends.any? %>
+          <% current_user.friends.each do |friend| %>
+            <div class="form-check" style="padding: 0.75rem; border-bottom: 1px solid #eee;">
+              <%= check_box_tag 'user_ids[]', friend.id, false, class: 'form-check-input', id: "friend_#{friend.id}" %>
+              <%= label_tag "friend_#{friend.id}", class: 'form-check-label', style: 'display: flex; align-items: center; gap: 0.5rem; cursor: pointer;' do %>
+                <span class="avatar-placeholder-sm"><%= friend.name.first %></span>
+                <span><%= friend.name %></span>
+              <% end %>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="text-muted text-center py-4">No friends yet. Add friends to start messaging!</p>
+        <% end %>
+      </div>
+
+      <div class="form-group" id="groupNameField" style="display: none; margin-bottom: 1rem;">
+        <%= f.label :name, "Group Name (optional)" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "Enter group name..." %>
+      </div>
+
+      <% if current_user.friends.any? %>
+        <%= f.submit "Start Conversation", class: "btn btn-primary w-100" %>
+      <% else %>
+        <%= link_to "Find People", users_path, class: "btn btn-primary w-100" %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  // Show/hide group name field based on selection
+  document.addEventListener('change', function(e) {
+    if (e.target.type === 'checkbox' && e.target.name === 'user_ids[]') {
+      const checkedBoxes = document.querySelectorAll('input[name="user_ids[]"]:checked');
+      const groupNameField = document.getElementById('groupNameField');
+      if (checkedBoxes.length > 1) {
+        groupNameField.style.display = 'block';
+      } else {
+        groupNameField.style.display = 'none';
+      }
+    }
+  });
+</script>

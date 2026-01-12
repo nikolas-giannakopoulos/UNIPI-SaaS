@@ -1,0 +1,37 @@
+<div class="container py-5">
+  <div class="card">
+    <h1><%= @user.name %></h1>
+    <p class="text-muted"><%= @user.email %></p>
+    <% if @user.bio.present? %>
+      <p><%= @user.bio %></p>
+    <% end %>
+
+    <% if @user != current_user %>
+      <div style="margin-top: 20px;">
+        <% if @friendship %>
+          <% if @friendship.pending? && @friendship.initiator == current_user %>
+            <span class="text-muted">Friend Request Sent</span>
+          <% elsif @friendship.pending? && @friendship.receiver == current_user %>
+            <%= button_to "Accept Request", friendship_path(@friendship), method: :patch, params: { status: 'accepted' }, class: "btn btn-success" %>
+            <%= button_to "Reject", friendship_path(@friendship), method: :patch, params: { status: 'rejected' }, class: "btn btn-danger" %>
+          <% elsif @friendship.accepted? %>
+            <%= link_to "Send Message", conversations_path(user_id: @user.id), method: :post, class: "btn btn-primary", data: { action: "click->chat-popup#open" } %>
+            <%= button_to "Remove Friend", friendship_path(@friendship), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          <% end %>
+        <% else %>
+          <%= button_to "Add Contact", friendships_path(user_id: @user.id), method: :post, class: "btn btn-success" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 style="margin-top: 40px; margin-bottom: 20px;">Recent Posts</h2>
+  
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <%= render "posts/post", post: post %>
+    <% end %>
+  <% else %>
+    <p class="text-muted">No posts yet</p>
+  <% end %>
+</div>

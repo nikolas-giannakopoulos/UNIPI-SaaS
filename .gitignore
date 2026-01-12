@@ -1,0 +1,12 @@
+# Ignore .env files in subdirectories
+**/.env
+# Ignore log files
+**/log/*
+**/tmp/*
+# Ignore database files
+**/*.sqlite3
+**/*.sqlite3-*
+# Ignore uploaded files
+**/storage/*
+# Ignore node_modules
+**/node_modules/

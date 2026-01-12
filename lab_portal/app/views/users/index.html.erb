@@ -1,0 +1,43 @@
+<div class="container py-5">
+  <h1>Find People</h1>
+
+  <!-- Search Form -->
+  <div class="search-section mt-4 mb-4">
+    <%= form_with url: users_path, method: :get, class: "search-form" do %>
+      <div class="input-group">
+        <%= text_field_tag :query, params[:query], placeholder: "Search by name or email...", class: "form-control" %>
+        <%= submit_tag "Search", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-grid">
+    <% if @users.any? %>
+      <% @users.each do |user| %>
+        <div class="user-card">
+          <div class="user-avatar">
+            <span class="avatar-placeholder-lg"><%= user.name.first %></span>
+          </div>
+          <div class="user-info">
+            <h4><%= link_to user.name, user_path(user) %></h4>
+            <p class="text-muted"><%= user.email %></p>
+            <% if user.bio.present? %>
+              <p class="user-bio"><%= truncate(user.bio, length: 100) %></p>
+            <% end %>
+            <% if user.interests.present? %>
+              <div class="user-interests mt-2">
+                <small class="text-muted">Interests: <%= truncate(user.interests, length: 50) %></small>
+              </div>
+            <% end %>
+          </div>
+          <div class="user-actions">
+            <%= link_to "View Profile", user_path(user), class: "btn btn-sm btn-outline-primary" %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-muted text-center py-5">No users found</p>
+    <% end %>
+  </div>
+</div>

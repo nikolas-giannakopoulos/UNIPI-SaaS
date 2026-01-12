@@ -1,0 +1,21 @@
+<div class="notification-item <%= 'unread' unless notification.read? %>" id="notification_<%= notification.id %>" data-notification-id="<%= notification.id %>">
+  <div class="notification-icon">
+    <% case notification.notification_type %>
+    <% when 'friend_request' %>
+      [Friend Request]
+    <% when 'friend_accepted' %>
+      [Accepted]
+    <% when 'new_message' %>
+      [Message]
+    <% when 'post_mention' %>
+      [Mention]
+    <% end %>
+  </div>
+  <div class="notification-content">
+    <p><%= notification.message %></p>
+    <small class="text-muted"><%= time_ago_in_words(notification.created_at) %> ago</small>
+  </div>
+  <% unless notification.read? %>
+    <%= button_to "X", mark_as_read_notification_path(notification), method: :patch, class: "btn-mark-read" %>
+  <% end %>
+</div>

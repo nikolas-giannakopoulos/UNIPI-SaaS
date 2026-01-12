@@ -1,0 +1,12 @@
+<%# Δέχεται local variable: user_id για να αποφύγουμε το current_user στο Action Cable %>
+<% user_id ||= nil %>
+<div class="message-bubble <%= user_id && message.user_id == user_id ? 'sent' : 'received' %>">
+  <div class="message-header">
+    <span class="avatar-placeholder-xs"><%= message.user.name.first %></span>
+    <strong><%= message.user.name %></strong>
+    <small class="text-muted"><%= time_ago_in_words(message.created_at) %> ago</small>
+  </div>
+  <div class="message-content">
+    <%= simple_format(message.content) %>
+  </div>
+</div>

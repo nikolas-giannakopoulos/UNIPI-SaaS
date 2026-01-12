@@ -1,0 +1,15 @@
+<% current_user.notifications.recent.each do |notification| %>
+  <%= turbo_stream.replace "notification_#{notification.id}" do %>
+    <%= render "notification", notification: notification %>
+  <% end %>
+<% end %>
+
+<% if current_user.notifications.unread.any? %>
+  <%= turbo_stream.replace "notification_count" do %>
+    <span class="badge" id="notification_count" data-turbo-stream-target="notification_count">
+      <%= current_user.notifications.unread.count %>
+    </span>
+  <% end %>
+<% else %>
+  <%= turbo_stream.remove "notification_count" %>
+<% end %>

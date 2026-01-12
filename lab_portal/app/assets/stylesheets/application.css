@@ -1,0 +1,692 @@
+/* Lab Portal - Simple CSS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navigation */
+.navbar {
+  background-color: #333;
+  padding: 15px 0;
+  border-bottom: 2px solid #000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar-brand .logo {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 5px;
+}
+
+.navbar-menu a,
+.navbar-brand a {
+  color: white !important;
+  padding: 10px 15px;
+  margin: 0;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.navbar-menu a:hover,
+.navbar-brand a:hover {
+  background-color: #555;
+  text-decoration: none;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Dropdown menus */
+.dropdown {
+  position: relative;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 8px;
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ccc;
+  min-width: 300px;
+  max-width: 400px;
+  margin-top: 10px;
+  z-index: 1000;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-header {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  background: #f0f0f0;
+}
+
+.dropdown-header h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.dropdown-header strong {
+  display: block;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.dropdown-header small {
+  display: block;
+  color: #666;
+  font-size: 12px;
+}
+
+.notifications-list,
+.user-menu-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  background: white;
+}
+
+.notification-item:hover {
+  background: #f5f5f5;
+}
+
+.notification-item.unread {
+  background: #e6f2ff;
+}
+
+.notification-item a {
+  color: #333;
+  text-decoration: none;
+}
+
+.user-menu-item {
+  padding: 10px 15px;
+  display: block;
+  color: #333;
+  text-decoration: none;
+}
+
+.user-menu-item:hover {
+  background: #f5f5f5;
+}
+
+.user-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  display: block;
+  color: #333 !important;
+  text-decoration: none;
+  border: none;
+  background: white;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+  text-decoration: none;
+  color: #333 !important;
+}
+
+.dropdown-item.text-danger {
+  color: #cc0000 !important;
+}
+
+.dropdown-item.text-danger:hover {
+  background: #ffe6e6;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #ddd;
+  margin: 5px 0;
+}
+
+
+/* Layout */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.py-5 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 18px;
+  border: 1px solid #0066cc;
+  background: white;
+  color: #0066cc;
+  cursor: pointer;
+  font-weight: normal;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #0066cc;
+  color: white;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #0066cc;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0052a3;
+  border-color: #0052a3;
+}
+
+.btn-success {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.btn-success:hover {
+  background: #218838;
+  border-color: #218838;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #0066cc;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.btn-link:hover {
+  color: #0052a3;
+}
+
+/* Cards */
+.card,
+.post-card {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.post-card h3 {
+  margin: 10px 0;
+  font-size: 1.3rem;
+}
+
+.post-card h3 a {
+  color: #333;
+}
+
+.post-header {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.badge {
+  background: #999;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  border-color: #0066cc;
+  outline: none;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-bottom: 20px;
+}
+
+table th {
+  background: #f0f0f0;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-weight: bold;
+}
+
+table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+/* Messages */
+.messaging-layout {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.conversations-sidebar {
+  border-right: 1px solid #ddd;
+  background: #fafafa;
+}
+
+.sidebar-header {
+  padding: 15px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+}
+
+.conversation-item {
+  display: block;
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+  text-decoration: none;
+}
+
+.conversation-item:hover {
+  background: #f5f5f5;
+  text-decoration: none;
+}
+
+.conversation-item.active {
+  background: #e0e0e0;
+}
+
+.messages-container {
+  padding: 20px;
+  min-height: 450px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.message-bubble {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+}
+
+.message-bubble.sent {
+  background: #e6f2ff;
+  border-color: #99ccff;
+}
+
+.message-bubble.received {
+  background: #f5f5f5;
+}
+
+.message-header {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.message-input {
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background: #fafafa;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.input-group .form-control {
+  flex: 1;
+}
+
+/* Avatars */
+.avatar-sm,
+.avatar-xs,
+.avatar-placeholder-sm,
+.avatar-placeholder-xs {
+  display: inline-block;
+  background: #666;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.avatar-sm,
+.avatar-placeholder-sm {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 18px;
+}
+
+.avatar-xs,
+.avatar-placeholder-xs {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+}
+
+img.avatar-sm,
+img.avatar-xs {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Alerts */
+.alert {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.alert-danger {
+  background: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+/* Grid */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+
+.col-md-4,
+.col-md-6,
+.col-md-8 {
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.col-md-4 {
+  width: 33.33%;
+}
+
+.col-md-6 {
+  width: 50%;
+}
+
+.col-md-8 {
+  width: 66.67%;
+}
+
+/* Utilities */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #666;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+/* Footer */
+footer {
+  background: #333;
+  color: white;
+  padding: 25px;
+  margin-top: 50px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .col-md-4,
+  .col-md-6,
+  .col-md-8 {
+    width: 100%;
+  }
+}
+
+/* Chat Popup */
+.chat-popup-container {
+  position: fixed;
+  bottom: 0;
+  right: 20px;
+  width: 350px;
+  max-height: 500px;
+  background: white;
+  border: 1px solid #ddd;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-popup-header {
+  padding: 10px 15px;
+  background: #333;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  height: 45px;
+}
+
+.chat-popup-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  line-height: normal;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-popup-container.minimized {
+  height: 45px;
+}
+
+.chat-popup-container.minimized .chat-popup-body {
+  display: none;
+}
+
+.minimize-chat,
+.close-chat {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 5px;
+  line-height: 1;
+}
+
+.minimize-chat:hover,
+.close-chat:hover {
+  opacity: 0.8;
+}
+
+.chat-popup-body {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 300px;
+  max-height: 400px;
+}
+
+.chat-popup-body .messages-area {
+  padding: 10px;
+}
+
+.chat-popup-body .messages-container {
+  min-height: auto;
+  max-height: 320px;
+  padding: 10px;
+}
+
+.chat-popup-body .messages-header {
+  display: none;
+}
+
+.chat-popup-body .conversations-sidebar {
+  display: none;
+}
+
+.chat-popup-body .message-input {
+  padding: 10px;
+}
+
+.close-chat {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+@media (max-width: 480px) {
+  .chat-popup-container {
+    width: 90%;
+    right: 5%;
+  }
+}
+
+.btn-mark-read {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #28a745;
+  font-size: 14px;
+}
+
+.btn-mark-read:hover {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}

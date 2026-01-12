@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <h1>My Contacts</h1>
+
+  <div class="friendships-container mt-4">
+    <!-- Pending Requests -->
+    <% if @pending_requests.any? %>
+      <div class="section mb-5">
+        <h3>Friend Requests (<%= @pending_requests.count %>)</h3>
+        <div class="friendship-list mt-3">
+          <% @pending_requests.each do |friendship| %>
+            <div class="friendship-card">
+              <div class="friend-info">
+                <span class="avatar-placeholder-md"><%= friendship.initiator.name.first %></span>
+                <div>
+                  <h5><%= link_to friendship.initiator.name, user_path(friendship.initiator) %></h5>
+                  <p class="text-muted"><%= friendship.initiator.email %></p>
+                </div>
+              </div>
+              <div class="friendship-actions">
+                <%= button_to "Accept", friendship_path(friendship), method: :patch, params: { status: 'accepted' }, class: "btn btn-sm btn-success" %>
+                <%= button_to "Reject", friendship_path(friendship), method: :patch, params: { status: 'rejected' }, class: "btn btn-sm btn-danger" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Sent Requests -->
+    <% if @sent_requests.any? %>
+      <div class="section mb-5">
+        <h3>Sent Requests (<%= @sent_requests.count %>)</h3>
+        <div class="friendship-list mt-3">
+          <% @sent_requests.each do |friendship| %>
+            <div class="friendship-card">
+              <div class="friend-info">
+                <span class="avatar-placeholder-md"><%= friendship.receiver.name.first %></span>
+                <div>
+                  <h5><%= link_to friendship.receiver.name, user_path(friendship.receiver) %></h5>
+                  <p class="text-muted">Waiting for response...</p>
+                </div>
+              </div>
+              <div class="friendship-actions">
+                <%= button_to "Cancel Request", friendship_path(friendship), method: :delete, class: "btn btn-sm btn-outline-danger" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Friends List -->
+    <div class="section">
+      <h3>Friends (<%= @friends.count %>)</h3>
+      <% if @friends.any? %>
+        <div class="friends-grid mt-3">
+          <% @friends.each do |friend| %>
+            <div class="friend-card">
+              <span class="avatar-placeholder-lg"><%= friend.name.first %></span>
+              <h5><%= link_to friend.name, user_path(friend) %></h5>
+              <div class="friend-actions mt-2">
+                <%= link_to "Send Message", conversations_path(user_id: friend.id), method: :post, class: "btn btn-sm btn-primary", data: { action: "click->chat-popup#open" } %>
+                <%= link_to "Profile", user_path(friend), class: "btn btn-sm btn-outline-primary" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-muted mt-3">No friends yet. Search for people to add contacts!</p>
+        <%= link_to "Find People", users_path, class: "btn btn-primary mt-2" %>
+      <% end %>
+    </div>
+  </div>
+</div>

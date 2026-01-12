@@ -1,0 +1,40 @@
+<%= form_with model: post, local: true do |f| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h5>
+      <ul>
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group mb-3">
+    <%= f.label :title, "Title" %>
+    <%= f.text_field :title, class: "form-control", placeholder: "Enter post title" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= f.label :content, "Content" %>
+    <%= f.text_area :content, rows: 10, class: "form-control", placeholder: "Write your post content..." %>
+  </div>
+
+  <div class="form-group mb-4">
+    <%= f.label :category_ids, "Categories" %>
+    <div class="categories-checkboxes">
+      <%= f.collection_check_boxes :category_ids, @categories, :id, :name do |b| %>
+        <div class="form-check" style="display: flex; align-items: center; margin-bottom: 8px;">
+          <%= b.check_box class: "form-check-input", style: "margin-right: 8px; margin-top: 0;" %>
+          <%= b.label class: "form-check-label", style: "margin-bottom: 0;" %>
+        </div>
+      <% end %>
+    </div>
+    <small class="form-text text-muted">Select one or more categories for your post</small>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit post.new_record? ? "Create Post" : "Update Post", class: "btn btn-primary" %>
+    <%= link_to "Cancel", posts_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
