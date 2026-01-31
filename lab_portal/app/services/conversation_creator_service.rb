@@ -22,7 +22,7 @@ class ConversationCreatorService
   def find_or_create_private_conversation
     other_user_id = @user_ids.first
     
-    # Ψάξε αν υπάρχει ήδη conversation μεταξύ των 2 χρηστών
+    # Ψάχνει αν υπάρχει ήδη conversation μεταξύ των 2 χρηστών
     existing_conversation = Conversation
       .joins(:conversation_participants)
       .where(is_group: false)
@@ -33,7 +33,7 @@ class ConversationCreatorService
 
     return existing_conversation if existing_conversation
 
-    # Δημιούργησε νέο αν δεν υπάρχει
+    # Δημιουργεί νέο αν δεν υπάρχει
     conversation = Conversation.create!(is_group: false)
     conversation.users << @current_user
     conversation.users << User.find(other_user_id)
@@ -41,11 +41,11 @@ class ConversationCreatorService
   end
 
   def create_group_conversation
-    # Δημιούργησε group conversation
+    # Δημιουργεί group conversation
     name = @conversation_name.presence || generate_group_name
     conversation = Conversation.create!(is_group: true, name: name)
     
-    # Πρόσθεσε όλους τους χρήστες
+    # Προσθέτε όλους τους χρήστες
     conversation.users << @current_user
     User.where(id: @user_ids).each do |user|
       conversation.users << user unless conversation.users.include?(user)

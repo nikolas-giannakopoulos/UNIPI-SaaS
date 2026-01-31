@@ -1,23 +1,23 @@
 class ConversationsController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user! #Prepei na einai logged in
   before_action :set_conversation, only: [:show]
 
-  def index
+  def index #Fernei ola ta convos descending
     @conversations = current_user.conversations.includes(:users, :messages).order('messages.created_at DESC')
   end
 
-  def show
+  def show #Fernei ola ta messages tou convo
     @messages = @conversation.messages.includes(:user).order(created_at: :asc)
     @message = Message.new
     
-    # Mark relevant notifications as read
+    # Ean yparxoun 'new messages' ta markarei ws read
     current_user.notifications.unread.new_message.where(
       notifiable_id: @messages.pluck(:id)
     ).update_all(read_at: Time.current)
   end
 
   def create
-    # Χρήση του ConversationCreatorService (Service-Oriented Architecture)
+    # Use tou ConversationCreatorService
     service = ConversationCreatorService.new(
       current_user,
       params[:user_ids],

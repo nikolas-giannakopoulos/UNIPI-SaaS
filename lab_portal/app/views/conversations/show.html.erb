@@ -1,6 +1,5 @@
 <div class="container-fluid messaging-layout">
   <div class="row">
-    <!-- Conversations Sidebar -->
     <div class="col-md-4 conversations-sidebar">
       <div class="sidebar-header">
         <h3>Messages</h3>
@@ -8,7 +7,7 @@
 
       <div class="conversations-list">
         <% current_user.conversations.each do |conversation| %>
-          <a href="<%= conversation_path(conversation) %>" class="conversation-item <%= 'active' if conversation == @conversation %>" data-action="click->chat-popup#open">
+          <a href="<%= conversation_path(conversation) %>" class="conversation-item <%= 'active' if conversation == @conversation %>" onclick="openPopup(this.href); return false;">
             <div class="conversation-avatar">
               <% if conversation.is_group? %>
                 [Group]
@@ -25,7 +24,6 @@
       </div>
     </div>
 
-    <!-- Messages Area -->
     <div class="col-md-8 messages-area">
       <div class="messages-header">
         <h4>

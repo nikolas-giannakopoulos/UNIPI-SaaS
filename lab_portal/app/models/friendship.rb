@@ -4,13 +4,14 @@ class Friendship < ApplicationRecord
 
   enum :status, { pending: 0, accepted: 1, rejected: 2 }
 
+  # Uniqueness gia na min exoume dipla friend requests
   validates :initiator_id, uniqueness: { scope: :receiver_id, message: "Friendship already exists" }
   validate :cannot_friend_yourself
 
   scope :pending_requests, -> { where(status: :pending) }
   scope :accepted_friendships, -> { where(status: :accepted) }
 
-  # Create notification after friend request
+  # Notification meta to request
   after_create :notify_receiver
   after_update :notify_acceptance, if: :saved_change_to_status?
 
@@ -20,6 +21,7 @@ class Friendship < ApplicationRecord
     errors.add(:receiver_id, "cannot be the same as initiator") if initiator_id == receiver_id
   end
 
+  # Notification ston paralipti
   def notify_receiver
     Notification.create(
       user: receiver,
@@ -29,6 +31,7 @@ class Friendship < ApplicationRecord
     )
   end
 
+  # Notification ston apostolea meta tin apodoxi
   def notify_acceptance
     if accepted?
       Notification.create(

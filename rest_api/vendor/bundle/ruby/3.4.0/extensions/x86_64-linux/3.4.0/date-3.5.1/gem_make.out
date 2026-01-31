@@ -1,0 +1,24 @@
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/date-3.5.1/ext/date
+/home/nikolas/.local/share/mise/installs/ruby/3.4.8/bin/ruby extconf.rb
+checking for rb_category_warn()... yes
+checking for timezone in time.h with -Werror... yes
+checking for altzone in time.h with -Werror... no
+creating Makefile
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/date-3.5.1/ext/date
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-mnsjcd sitelibdir\=./.gem.20260124-6968-mnsjcd clean
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/date-3.5.1/ext/date
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-mnsjcd sitelibdir\=./.gem.20260124-6968-mnsjcd
+compiling date_core.c
+compiling date_parse.c
+compiling date_strftime.c
+compiling date_strptime.c
+linking shared-object date_core.so
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/date-3.5.1/ext/date
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-mnsjcd sitelibdir\=./.gem.20260124-6968-mnsjcd install
+/usr/bin/install -c -m 0755 date_core.so ./.gem.20260124-6968-mnsjcd
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/date-3.5.1/ext/date
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-mnsjcd sitelibdir\=./.gem.20260124-6968-mnsjcd clean

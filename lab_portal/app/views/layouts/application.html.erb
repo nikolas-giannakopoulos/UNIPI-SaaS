@@ -11,129 +11,170 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body data-controller="chat-popup" 
-        data-chat-popup-unread-url-value="<%= conversation_path(current_user.last_unread_conversation_id) if user_signed_in? && current_user.last_unread_conversation_id %>">
+  <body>
     <%= turbo_stream_from "notifications_#{current_user.id}" if user_signed_in? %>
     <% if user_signed_in? %>
-      <header class="navbar">
-        <div class="container">
-          <div class="navbar-brand">
-            <%= link_to "Lab Portal", root_path, class: "logo" %>
-          </div>
+      <header style="background-color: #f0f0f0; padding: 10px; border-bottom: 1px solid #ccc;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+          <h2 style="display: inline; margin-right: 20px;">Lab Portal</h2>
           
-          <nav class="navbar-menu">
-            <%= link_to "Posts", posts_path, class: "nav-link" %>
-            <%= link_to "Messages", conversations_path, class: "nav-link" %>
-            <%= link_to "Contacts", friendships_path, class: "nav-link" %>
-            <%= link_to "People", users_path, class: "nav-link" %>
-          </nav>
-
-          <div class="navbar-actions">
-            <!-- Notifications Dropdown -->
-            <div class="dropdown notifications-dropdown">
-              <button class="btn-icon" id="notifications-btn">
-                🔔
-                <% if current_user.notifications.unread.any? %>
-                  <span class="badge" id="notification_count" data-turbo-stream-target="notification_count">
-                    <%= current_user.notifications.unread.count %>
-                  </span>
-                <% end %>
-              </button>
-              <div class="dropdown-menu" id="notifications" data-turbo-stream-target="notifications">
-                <div class="dropdown-header">
-                  <h4>Notifications</h4>
-                  <% if current_user.notifications.unread.any? %>
-                    <%= button_to "Mark all read", mark_all_as_read_notifications_path, method: :patch, class: "btn-link text-sm", data: { turbo_frame: "_top" } %>
-                  <% end %>
-                </div>
-                <div class="notifications-list">
-                  <% current_user.notifications.recent.limit(10).each do |notification| %>
-                    <%= render "notifications/notification", notification: notification %>
-                  <% end %>
-                  <% if current_user.notifications.none? %>
-                    <p class="text-muted text-center py-4">No notifications yet</p>
-                  <% end %>
-                </div>
-                <%= link_to "View all notifications", notifications_path, class: "dropdown-footer" %>
-              </div>
-            </div>
-
-            <!-- User Menu -->
-            <div class="dropdown user-dropdown">
-              <button class="user-btn" id="profile-btn">
-                <span class="avatar-placeholder"><%= current_user.name.first %></span>
-              </button>
-              <div class="dropdown-menu" id="profile-menu">
-                <div class="dropdown-header">
-                  <strong><%= current_user.name %></strong>
-                  <small class="text-muted"><%= current_user.email %></small>
-                </div>
-                <%= link_to "My Profile", user_path(current_user), class: "dropdown-item" %>
-                <div class="dropdown-divider"></div>
-                <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %>
-              </div>
-            </div>
-          </div>
+          <%= link_to "Home", root_path, style: "margin-right: 15px;" %>
+          <%= link_to "Posts", posts_path, style: "margin-right: 15px;" %>
+          <%= link_to "Messages", conversations_path, style: "margin-right: 15px;" %>
+          <%= link_to "Contacts", friendships_path, style: "margin-right: 15px;" %>
+          <%= link_to "People", users_path, style: "margin-right: 15px;" %>
+          <%= link_to "Notifications", notifications_path, style: "margin-right: 15px;" %>
+          
+          <span style="float: right;">
+            Welcome, <%= current_user.name %>! |
+            <%= link_to "Profile", user_path(current_user) %> |
+            <%= button_to "Logout", destroy_user_session_path, method: :delete, style: "display: inline;" %>
+          </span>
         </div>
       </header>
     <% end %>
 
-    <!-- Flash Messages -->
+
     <% if notice || alert %>
-      <div class="flash-messages">
-        <div class="container">
-          <% if notice %>
-            <div class="alert alert-success">
-              <%= notice %>
-            </div>
-          <% end %>
-          <% if alert %>
-            <div class="alert alert-danger">
-              <%= alert %>
-            </div>
-          <% end %>
-        </div>
+      <div style="max-width: 1200px; margin: 10px auto; padding: 10px;">
+        <% if notice %>
+          <p style="background-color: #d4edda; padding: 10px; border: 1px solid #c3e6cb; color: #155724;"><%= notice %></p>
+        <% end %>
+        <% if alert %>
+          <p style="background-color: #f8d7da; padding: 10px; border: 1px solid #f5c6cb; color: #721c24;"><%= alert %></p>
+        <% end %>
       </div>
     <% end %>
 
-    <!-- Main Content -->
     <main class="main-content">
       <%= yield %>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <p></p>
-      </div>
-    </footer>
-
+    <!-- Simple Message Popup (Required by assignment) -->
     <% if user_signed_in? %>
-      <div id="chat-popup" class="chat-popup-container" data-chat-popup-target="container" style="display: none;">
-        <div class="chat-popup-header" data-action="click->chat-popup#toggleMinimize">
-          <h4 data-chat-popup-target="title">Chat</h4>
-          <div class="header-actions">
-            <button class="minimize-chat" data-action="click->chat-popup#toggleMinimize">&minus;</button>
-            <button class="close-chat" data-action="click->chat-popup#close">&times;</button>
-          </div>
+      <div id="message-popup" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 350px; background: white; border: 2px solid #333; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+        <div id="popup-header" style="background: #333; color: white; padding: 10px; cursor: move;">
+          <span id="popup-title">Messages</span>
+          <button onclick="closePopup()" style="float: right; background: none; border: none; color: white; cursor: pointer; font-size: 18px;">&times;</button>
         </div>
-        <div class="chat-popup-body" data-chat-popup-target="content">
-          <!-- Content will be loaded dynamically -->
+        <div id="popup-content" style="height: 400px; overflow-y: auto; padding: 10px; background: white;">
+          <p>Click "Send Message (Popup)" to start a conversation...</p>
         </div>
       </div>
     <% end %>
+
+    <script>
+      // Simple popup functions
+      function openPopup(url) {
+        const popup = document.getElementById('message-popup');
+        const content = document.getElementById('popup-content');
+        
+        if (!popup || !content) {
+          console.error('Popup elements not found');
+          return;
+        }
+        
+        popup.style.display = 'block';
+        content.innerHTML = '<p style="text-align: center; padding: 20px;">Loading conversation...</p>';
+        
+        // Fetch the conversation
+        fetch(url, {
+          method: 'GET',
+          headers: {
+            'Accept': 'text/html',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          credentials: 'same-origin'
+        })
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.text();
+        })
+        .then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const messagesArea = doc.querySelector('.messages-area');
+          
+          if (messagesArea) {
+            content.innerHTML = messagesArea.innerHTML;
+            
+            // Scroll to bottom
+            const messagesContainer = content.querySelector('.messages-container');
+            if (messagesContainer) {
+              messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+          } else {
+            content.innerHTML = '<p style="color: red; padding: 20px;">Could not load conversation</p>';
+          }
+        })
+        .catch(error => {
+          console.error('Error loading popup:', error);
+          content.innerHTML = '<p style="color: red; padding: 20px;">Error loading conversation: ' + error.message + '</p>';
+        });
+      }
+      
+      function closePopup() {
+        const popup = document.getElementById('message-popup');
+        if (popup) {
+          popup.style.display = 'none';
+        }
+      }
+      
+      // Function to send message via popup (handles POST to create conversation)
+      function sendMessagePopup(url) {
+        const csrfToken = document.querySelector('[name="csrf-token"]').content;
+        
+        // First, create or get the conversation via POST
+        fetch(url, {
+          method: 'POST',
+          headers: {
+            'X-CSRF-Token': csrfToken,
+            'Accept': 'text/html',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          credentials: 'same-origin',
+          redirect: 'follow'
+        })
+        .then(response => {
+          // The response will redirect to the conversation show page
+          // We need to get the final URL after redirect
+          return response.text().then(html => ({
+            html: html,
+            url: response.url
+          }));
+        })
+        .then(data => {
+          // Now open the popup with the conversation URL
+          if (data.url) {
+            openPopup(data.url);
+          } else {
+            console.error('No URL returned from conversation creation');
+          }
+        })
+        .catch(error => {
+          console.error('Error creating conversation:', error);
+          alert('Error creating conversation. Please try again.');
+        });
+      }
+      
+      // Test function - you can call this from console
+      function testPopup() {
+        const popup = document.getElementById('message-popup');
+        if (popup) {
+          popup.style.display = 'block';
+          console.log('Popup shown!');
+        } else {
+          console.log('Popup element not found!');
+        }
+      }
+    </script>
   </body>
 </html>
-

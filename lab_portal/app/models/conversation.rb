@@ -5,7 +5,7 @@ class Conversation < ApplicationRecord
 
   validates :name, presence: true, if: :is_group?
 
-  # Find or create a conversation between two users
+  # Ean den yparxei hdh to conversation, to kanei create
   def self.between(user1, user2)
     conversation = joins(:conversation_participants)
                     .where(is_group: false)
@@ -17,16 +17,19 @@ class Conversation < ApplicationRecord
     conversation || create_private_conversation(user1, user2)
   end
 
+  # Ksekina ena private conversation
   def self.create_private_conversation(user1, user2)
     conversation = create(is_group: false)
     conversation.users << [user1, user2]
     conversation
   end
 
+  # Epistrefei to teleutaio minima tis synomilias
   def last_message
     messages.order(created_at: :desc).first
   end
 
+  # Epistrefei ton allon user (sinomiliti)
   def other_user(current_user)
     return nil if is_group?
     users.where.not(id: current_user.id).first

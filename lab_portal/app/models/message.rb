@@ -4,13 +4,12 @@ class Message < ApplicationRecord
 
   validates :content, presence: true
 
-  # Broadcast μήνυμα μετά τη δημιουργία
-  # ΣΗΜΕΙΩΣΗ: Το broadcast έχει απενεργοποιηθεί γιατί προκαλεί πρόβλημα
-  # με το current_user context στο Action Cable
+  # Otan ftiaxtei ena message, kaloume to broadcast_message
   after_create_commit :broadcast_message
 
   private
 
+  # Prosthetei to message sto conversation list xwris refresh
   def broadcast_message
     broadcast_append_to(
       "conversation_#{conversation_id}",
@@ -19,10 +18,10 @@ class Message < ApplicationRecord
       locals: { message: self, user_id: nil }
     )
 
-    # Notify conversation participants
     notify_participants
   end
 
+  # Kanei notify tous participants ektos autou pou to esteile
   def notify_participants
     conversation.users.where.not(id: user_id).each do |participant|
       Notification.create(

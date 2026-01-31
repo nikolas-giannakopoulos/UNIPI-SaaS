@@ -3,7 +3,7 @@ class PostsController < ApplicationController
   before_action :set_post, only: [:show, :edit, :update, :destroy]
   before_action :authorize_user!, only: [:edit, :update, :destroy]
 
-  def index
+  def index #Provoli olwn twn post
     @posts = Post.includes(:user, :categories).recent
 
     if params[:query].present?
@@ -19,15 +19,15 @@ class PostsController < ApplicationController
     @categories = Category.all
   end
 
-  def show
+  def show #Provoli enos post
   end
 
-  def new
+  def new #Dimiourgia neou post
     @post = current_user.posts.build
     @categories = Category.all
   end
 
-  def create
+  def create #Dimiourgia neou post
     @post = current_user.posts.build(post_params)
 
     if @post.save
@@ -38,11 +38,11 @@ class PostsController < ApplicationController
     end
   end
 
-  def edit
+  def edit #Edit post
     @categories = Category.all
   end
 
-  def update
+  def update #Update post
     if @post.update(post_params)
       redirect_to @post, notice: "Post updated successfully!"
     else
@@ -51,7 +51,7 @@ class PostsController < ApplicationController
     end
   end
 
-  def destroy
+  def destroy #Delete post
     @post.destroy
     redirect_to posts_path, notice: "Post deleted successfully!"
   end

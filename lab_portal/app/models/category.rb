@@ -4,7 +4,7 @@ class Category < ApplicationRecord
 
   validates :name, presence: true, uniqueness: { case_sensitive: false }
 
-  # Callback to normalize name
+  # Callback gia na to kanei normalize
   before_save :normalize_name
 
   private

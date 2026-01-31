@@ -1,11 +1,11 @@
 class NotificationsController < ApplicationController
   before_action :authenticate_user!
 
-  def index
+  def index #Fernei ola ta notifications tou user
     @notifications = current_user.notifications.recent.includes(:notifiable)
   end
 
-  def mark_as_read
+  def mark_as_read #Kanei ena notification san read
     @notification = current_user.notifications.find(params[:id])
     @notification.mark_as_read!
     
@@ -15,7 +15,7 @@ class NotificationsController < ApplicationController
     end
   end
 
-  def mark_all_as_read
+  def mark_all_as_read #Kanei ola ta notifications san read
     current_user.notifications.unread.update_all(read_at: Time.current)
     
     respond_to do |format|

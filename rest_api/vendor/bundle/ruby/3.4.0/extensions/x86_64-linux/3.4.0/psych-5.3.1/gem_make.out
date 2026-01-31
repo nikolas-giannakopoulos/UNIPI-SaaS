@@ -1,0 +1,29 @@
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/psych-5.3.1/ext/psych
+/home/nikolas/.local/share/mise/installs/ruby/3.4.8/bin/ruby extconf.rb
+checking for pkg-config for yaml-0.1... [" ", "", "-lyaml"]
+creating Makefile
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/psych-5.3.1/ext/psych
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-42x2pt sitelibdir\=./.gem.20260124-6968-42x2pt clean
+cd libyaml && make clean
+/bin/sh: 1: cd: can't cd to libyaml
+make: [Makefile:287: clean-so] Error 2 (ignored)
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/psych-5.3.1/ext/psych
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-42x2pt sitelibdir\=./.gem.20260124-6968-42x2pt
+compiling psych.c
+compiling psych_emitter.c
+compiling psych_parser.c
+compiling psych_to_ruby.c
+compiling psych_yaml_tree.c
+linking shared-object psych.so
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/psych-5.3.1/ext/psych
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-42x2pt sitelibdir\=./.gem.20260124-6968-42x2pt install
+/usr/bin/install -c -m 0755 psych.so ./.gem.20260124-6968-42x2pt
+
+current directory: /home/nikolas/projects/lab-portal-repo/rest_api/vendor/bundle/ruby/3.4.0/gems/psych-5.3.1/ext/psych
+make DESTDIR\= sitearchdir\=./.gem.20260124-6968-42x2pt sitelibdir\=./.gem.20260124-6968-42x2pt clean
+cd libyaml && make clean
+/bin/sh: 1: cd: can't cd to libyaml
+make: [Makefile:287: clean-so] Error 2 (ignored)

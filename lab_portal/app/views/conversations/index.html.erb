@@ -1,6 +1,5 @@
 <div class="container-fluid messaging-layout">
   <div class="row">
-    <!-- Conversations Sidebar -->
     <div class="col-md-4 conversations-sidebar">
       <div class="sidebar-header">
         <h3>Messages</h3>
@@ -11,23 +10,27 @@
 
       <div class="conversations-list">
         <% if @conversations.any? %>
-          <% @conversations.each do |conversation| %>
-            <a href="<%= conversation_path(conversation) %>" class="conversation-item <%= 'active' if conversation == @conversation %>" data-action="click->chat-popup#open">
-              <div class="conversation-avatar">
+          <% @conversations.each_with_index do |conversation, index| %>
+            <div class="conversation-item <%= 'active' if conversation == @conversation %>" onclick="openConversationPopup(<%= conversation.id %>); event.preventDefault();" style="cursor: pointer; padding: 15px; display: flex; align-items: center; gap: 12px; <%= 'border-bottom: 1px solid #e0e0e0;' if index < @conversations.size - 1 %> transition: background-color 0.2s;">
+              <div class="conversation-avatar" style="flex-shrink: 0;">
                 <% if conversation.is_group? %>
-                  👥
+                  <div style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                    👨‍🎓
+                  </div>
                 <% else %>
                   <% other_user = conversation.other_user(current_user) %>
-                  <span class="avatar-placeholder-sm"><%= other_user&.name&.first || '?' %></span>
+                  <div style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px; text-transform: uppercase;">
+                    <%= other_user&.name&.first || '?' %>
+                  </div>
                 <% end %>
               </div>
-              <div class="conversation-info">
-                <h5><%= conversation.is_group? ? conversation.name : conversation.other_user(current_user)&.name %></h5>
+              <div class="conversation-info" style="flex-grow: 1; min-width: 0;">
+                <h5 style="margin: 0 0 4px 0; font-size: 15px; font-weight: 600; color: #333;"><%= conversation.is_group? ? conversation.name : conversation.other_user(current_user)&.name %></h5>
                 <% if conversation.last_message %>
-                  <p class="text-muted"><%= truncate(conversation.last_message.content, length: 30) %></p>
+                  <p class="text-muted" style="margin: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= truncate(conversation.last_message.content, length: 35) %></p>
                 <% end %>
               </div>
-            </a>
+            </div>
           <% end %>
         <% else %>
           <p class="text-muted text-center py-4">No conversations yet</p>
@@ -35,7 +38,6 @@
       </div>
     </div>
 
-    <!-- Empty State -->
     <div class="col-md-8 conversation-empty">
       <div class="empty-state text-center">
         <h4>Select a conversation to start messaging</h4>
@@ -45,7 +47,6 @@
   </div>
 </div>
 
-<!-- New Message Modal -->
 <div id="newMessageModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
   <div style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 8px; width: 90%; max-width: 500px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
@@ -86,8 +87,17 @@
   </div>
 </div>
 
+<style>
+  .conversation-item:hover {
+    background-color: #f5f5f5 !important;
+  }
+  
+  .conversation-item.active {
+    background-color: #e8f4fd !important;
+  }
+</style>
+
 <script>
-  // Show/hide group name field based on selection
   document.addEventListener('change', function(e) {
     if (e.target.type === 'checkbox' && e.target.name === 'user_ids[]') {
       const checkedBoxes = document.querySelectorAll('input[name="user_ids[]"]:checked');
@@ -99,4 +109,11 @@
       }
     }
   });
+
+  // Function to open conversation in popup
+  function openConversationPopup(conversationId) {
+    // Use the global openPopup function defined in application.html.erb
+    const conversationUrl = '/conversations/' + conversationId;
+    openPopup(conversationUrl);
+  }
 </script>

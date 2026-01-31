@@ -1,5 +1,4 @@
 # Service για τη διαχείριση friendships
-# Centralized λογική για friend requests
 class FriendshipManagerService
   def initialize(current_user)
     @current_user = current_user
@@ -13,7 +12,7 @@ class FriendshipManagerService
     existing = @current_user.friendship_with(receiver)
     return { success: false, error: "Friendship already exists" } if existing
 
-    # Δημιουργία νέου request
+    # Δημιουργεί νέου request
     friendship = Friendship.create(
       initiator: @current_user,
       receiver: receiver,
@@ -62,7 +61,7 @@ class FriendshipManagerService
   def remove_friendship(friendship_id)
     friendship = Friendship.find(friendship_id)
     
-    # Έλεγχος αν ο current user συμμετέχει στη friendship
+    # Έλεγχος αν ο current user συμμετέχει στο friendship
     unless [friendship.initiator_id, friendship.receiver_id].include?(@current_user.id)
       return { success: false, error: "Unauthorized" }
     end

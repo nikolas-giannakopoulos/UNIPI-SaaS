@@ -1,6 +1,6 @@
 class Notification < ApplicationRecord
   belongs_to :user
-  belongs_to :notifiable, polymorphic: true
+  belongs_to :notifiable, polymorphic: true # Mporei na dixnei se post/message/friendship req
 
   enum :notification_type, {
     friend_request: 0,
@@ -9,14 +9,18 @@ class Notification < ApplicationRecord
     post_mention: 3
   }
 
-  scope :unread, -> { where(read_at: nil) }
-  scope :recent, -> { order(created_at: :desc) }
+  scope :unread, -> { where(read_at: nil) } # Ean den exoun diavastei
+  scope :recent, -> { order(created_at: :desc) } # Prosfates se descending
 
-  # Broadcast notification after create
+  # Otan ftiaxtei ena notification, kaloume to broadcast_notification
   after_create_commit :broadcast_notification
 
   def read?
     read_at.present?
+  end
+
+  def unread?
+    read_at.nil?
   end
 
   def mark_as_read!
@@ -26,15 +30,14 @@ class Notification < ApplicationRecord
   private
 
   def broadcast_notification
-    broadcast_prepend_to(
+    broadcast_prepend_to( # Stelnei to notification sto user
       "notifications_#{user_id}",
       target: "notifications",
       partial: "notifications/notification",
       locals: { notification: self }
     )
 
-    # Update notification count
-    broadcast_replace_to(
+    broadcast_replace_to( # Update to notification counter
       "notifications_#{user_id}",
       target: "notification_count",
       html: user.notifications.unread.count
