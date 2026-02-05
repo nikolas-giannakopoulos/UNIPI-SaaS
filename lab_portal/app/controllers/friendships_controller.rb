@@ -21,6 +21,28 @@ class FriendshipsController < ApplicationController
     end
   end
 
+  def accept
+    service = FriendshipManagerService.new(current_user)
+    result = service.accept_request(params[:id])
+    
+    if result[:success]
+      redirect_to friendships_path, notice: "Friend request accepted!"
+    else
+      redirect_to friendships_path, alert: result[:error]
+    end
+  end
+
+  def reject
+    service = FriendshipManagerService.new(current_user)
+    result = service.reject_request(params[:id])
+    
+    if result[:success]
+      redirect_to friendships_path, notice: "Friend request rejected"
+    else
+      redirect_to friendships_path, alert: result[:error]
+    end
+  end
+
   def update
     service = FriendshipManagerService.new(current_user)
     
