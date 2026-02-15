@@ -4,12 +4,7 @@
   <% end %>
 <% end %>
 
-<% if current_user.notifications.unread.any? %>
-  <%= turbo_stream.replace "notification_count" do %>
-    <span class="badge" id="notification_count" data-turbo-stream-target="notification_count">
-      <%= current_user.notifications.unread.count %>
-    </span>
-  <% end %>
-<% else %>
-  <%= turbo_stream.remove "notification_count" %>
+<%= turbo_stream.replace "notification_count" do %>
+  <% unread = current_user.notifications.unread.count %>
+  <span class="notification-badge" id="notification_count" <%= 'style="display:none;"'.html_safe if unread == 0 %>><%= unread if unread > 0 %></span>
 <% end %>

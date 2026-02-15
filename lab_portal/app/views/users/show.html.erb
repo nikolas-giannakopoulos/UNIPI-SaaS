@@ -11,7 +11,7 @@
           <%= button_to "Accept Request", accept_friendship_path(@friendship), method: :patch, class: "btn btn-success" %>
           <%= button_to "Reject", reject_friendship_path(@friendship), method: :patch, class: "btn btn-danger" %>
         <% elsif @friendship.accepted? %>
-          <a href="#" onclick="sendMessagePopup('<%= conversations_path(user_id: @user.id) %>'); return false;" class="btn">Send Message (Popup)</a>
+          <a href="#" onclick="sendMessagePopup('<%= conversations_path(user_ids: [@user.id]) %>'); return false;" class="btn">Send Message (Popup)</a>
           <%= button_to "Remove Friend", friendship_path(@friendship), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
         <% end %>
       <% else %>

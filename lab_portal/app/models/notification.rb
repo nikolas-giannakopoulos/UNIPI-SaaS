@@ -37,10 +37,11 @@ class Notification < ApplicationRecord
       locals: { notification: self }
     )
 
+    unread_count = user.notifications.unread.count
     broadcast_replace_to( # Update to notification counter
       "notifications_#{user_id}",
       target: "notification_count",
-      html: user.notifications.unread.count
+      html: "<span class=\"notification-badge\" id=\"notification_count\">#{unread_count}</span>"
     )
   end
 end

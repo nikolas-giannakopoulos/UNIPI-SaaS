@@ -31,7 +31,11 @@
           <%= link_to "Messages", conversations_path, style: "margin-right: 15px;" %>
           <%= link_to "Contacts", friendships_path, style: "margin-right: 15px;" %>
           <%= link_to "People", users_path, style: "margin-right: 15px;" %>
-          <%= link_to "Notifications", notifications_path, style: "margin-right: 15px;" %>
+          <%= link_to notifications_path, style: "margin-right: 15px; position: relative;" do %>
+            Notifications
+            <% unread = current_user.notifications.unread.count %>
+            <span class="notification-badge" id="notification_count" <%= 'style="display:none;"'.html_safe if unread == 0 %>><%= unread if unread > 0 %></span>
+          <% end %>
           
           <span style="float: right;">
             Welcome, <%= current_user.name %>! |

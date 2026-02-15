@@ -59,7 +59,7 @@
           <td><%= link_to friend.name, user_path(friend) %></td>
           <td><%= friend.email %></td>
           <td>
-            <a href="#" onclick="sendMessagePopup('<%= conversations_path(user_id: friend.id) %>'); return false;" class="btn">Send Message (Popup)</a>
+            <a href="#" onclick="sendMessagePopup('<%= conversations_path(user_ids: [friend.id]) %>'); return false;" class="btn">Send Message (Popup)</a>
             <%= link_to "Profile", user_path(friend) %>
           </td>
         </tr>
