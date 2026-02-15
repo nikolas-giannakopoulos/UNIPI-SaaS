@@ -1,12 +1,12 @@
-# Lab Portal - Διαχείριση Portal Εργαστηριακών Ασκήσεων
+# Lab Portal
 
-Εργασία για το μάθημα Υπηρεσιοστρεφές Λογισμικό
+Εφαρμογή για διαχείριση εργαστηριακών ασκήσεων, φτιαγμένη με Rails. Εργασία για το μάθημα **Υπηρεσιοστρεφές Λογισμικό** (SaaS) στο Πανεπιστήμιο Πειραιώς.
 
-## Τεχνολογίες
+## Stack
 
 - Ruby on Rails 8.1.2
 - SQLite3
-- Devise for authentication
+- Devise (authentication)
 - Google OAuth2
 
 ## Εγκατάσταση
@@ -23,76 +23,39 @@ rails db:migrate
 rails server
 ```
 
-Επίσκεψη: `http://localhost:3000`
+Ανοίγεις browser στο `http://localhost:3000`
 
-## Google OAuth Setup
+## Google OAuth
 
-Δημιουργήστε ένα `.env` αρχείο:
+Χρειάζεσαι `.env` αρχείο στον root φάκελο:
 
 ```
 GOOGLE_CLIENT_ID=your_client_id
 GOOGLE_CLIENT_SECRET=your_client_secret
 ```
 
-## Λειτουργίες
+Τα credentials τα παίρνεις από το Google Cloud Console.
 
-### 1. Posts Management
-- Δημιουργία, επεξεργασία, διαγραφή posts
-- Κατηγοριοποίηση posts
-- Αναζήτηση posts
+## Τι κάνει η εφαρμογή
 
-### 2. Φιλίες/Επαφές
-- Αποστολή αιτημάτων φιλίας
-- Αποδοχή/απόρριψη αιτημάτων
-- Προβολή λίστας φίλων
+**Posts** — Δημιουργία, επεξεργασία, διαγραφή posts. Υπάρχουν κατηγορίες και αναζήτηση.
 
-### 3. Μηνύματα
-- Προσωπικά μηνύματα (1-to-1)
-- Ομαδικά μηνύματα
-- Action Cable για real-time
+**Φιλίες** — Στέλνεις αίτημα φιλίας, ο άλλος κάνει accept/reject, βλέπεις τη λίστα φίλων σου.
 
-### 4. Notifications
-- Ειδοποιήσεις για φιλίες
-- Ειδοποιήσεις για νέα μηνύματα
-- Real-time updates με Turbo Streams
+**Μηνύματα** — 1-to-1 και ομαδικά μηνύματα. Real-time με Action Cable.
 
-### 5. Authentication
-- Email/Password authentication
-- Google OAuth2 login
+**Ειδοποιήσεις** — Ειδοποιήσεις για αιτήματα φιλίας και νέα μηνύματα. Live updates με Turbo Streams.
+
+**Authentication** — Login με email/password ή μέσω Google OAuth2.
 
 ## Database Schema
 
-### Users
-- email
-- encrypted_password
-- provider, uid (OAuth)
-- name
-
-### Posts
-- title
-- content
-- user_id
-
-### Categories
-- name
-
-### Friendships
-- initiator_id
-- receiver_id
-- status (pending, accepted, rejected)
-
-### Conversations
-- is_group
-- name
-
-### Messages
-- conversation_id
-- user_id
-- content
-
-### Notifications
-- user_id
-- notifiable_id, notifiable_type
-- notification_type
-- message
-- read_at
+| Πίνακας | Πεδία |
+|---------|-------|
+| users | email, encrypted_password, provider, uid, name |
+| posts | title, content, user_id |
+| categories | name |
+| friendships | initiator_id, receiver_id, status (pending/accepted/rejected) |
+| conversations | is_group, name |
+| messages | conversation_id, user_id, content |
+| notifications | user_id, notifiable_id, notifiable_type, notification_type, message, read_at |

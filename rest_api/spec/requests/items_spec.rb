@@ -12,7 +12,6 @@ RSpec.describe 'Items API', type: :request do
   let(:id) { items.first.id }
   let(:headers) { { 'Authorization' => user.auth_token } }
 
-  # Test suite for GET /todos/:todo_id/items/:id
   describe 'GET /todos/:todo_id/items/:id' do
     before { get "/todos/#{todo_id}/items/#{id}", headers: headers }
 
@@ -35,7 +34,6 @@ RSpec.describe 'Items API', type: :request do
     end
   end
 
-  # Test suite for POST /todos/:todo_id/items
   describe 'POST /todos/:todo_id/items' do
     let(:valid_attributes) { { name: 'Visit dentist', done: false } }
 
@@ -68,7 +66,6 @@ RSpec.describe 'Items API', type: :request do
     end
   end
 
-  # Test suite for PUT /todos/:todo_id/items/:id
   describe 'PUT /todos/:todo_id/items/:id' do
     let(:valid_attributes) { { name: 'Mozart', done: true } }
 
@@ -87,7 +84,6 @@ RSpec.describe 'Items API', type: :request do
     end
   end
 
-  # Test suite for DELETE /todos/:todo_id/items/:id
   describe 'DELETE /todos/:todo_id/items/:id' do
     before { delete "/todos/#{todo_id}/items/#{id}", headers: headers }
 

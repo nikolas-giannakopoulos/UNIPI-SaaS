@@ -5,13 +5,11 @@ RSpec.configure do |config|
 end
 
 RSpec.describe 'Todos API', type: :request do
-  # Initialize test data
   let!(:user) { create(:user) }
   let!(:todos) { create_list(:todo, 10, created_by_id: user.id) }
   let(:todo_id) { todos.first.id }
   let(:headers) { { 'Authorization' => user.auth_token } }
 
-  # Test suite for GET /todos
   describe 'GET /todos' do
     context 'when authorized' do
       before { get '/todos', headers: headers }
@@ -35,7 +33,6 @@ RSpec.describe 'Todos API', type: :request do
     end
   end
 
-  # Test suite for GET /todos/:id
   describe 'GET /todos/:id' do
     before { get "/todos/#{todo_id}", headers: headers }
 
@@ -59,7 +56,6 @@ RSpec.describe 'Todos API', type: :request do
     end
   end
 
-  # Test suite for POST /todos
   describe 'POST /todos' do
     let(:valid_attributes) { { title: 'Learn Rails' } }
 
@@ -92,7 +88,6 @@ RSpec.describe 'Todos API', type: :request do
     end
   end
 
-  # Test suite for PUT /todos/:id
   describe 'PUT /todos/:id' do
     let(:valid_attributes) { { title: 'Updated title' } }
 
@@ -110,7 +105,6 @@ RSpec.describe 'Todos API', type: :request do
     end
   end
 
-  # Test suite for DELETE /todos/:id
   describe 'DELETE /todos/:id' do
     before { delete "/todos/#{todo_id}", headers: headers }
 

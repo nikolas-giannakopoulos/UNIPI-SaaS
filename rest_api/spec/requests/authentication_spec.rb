@@ -5,7 +5,6 @@ RSpec.describe 'Authentication', type: :request do
   let(:valid_credentials) { { email: user.email, password: 'password123' } }
   let(:invalid_credentials) { { email: user.email, password: 'wrong' } }
 
-  # Test suite for POST /signup
   describe 'POST /signup' do
     context 'when valid request' do
       before { post '/signup', params: { name: 'John Doe', email: 'john@example.com', password: 'password123' } }
@@ -32,7 +31,6 @@ RSpec.describe 'Authentication', type: :request do
     end
   end
 
-  # Test suite for POST /auth/login
   describe 'POST /auth/login' do
     context 'when valid credentials' do
       before { post '/auth/login', params: valid_credentials }
@@ -55,7 +53,6 @@ RSpec.describe 'Authentication', type: :request do
     end
   end
 
-  # Test suite for GET /auth/logout
   describe 'GET /auth/logout' do
     before { get '/auth/logout' }
 

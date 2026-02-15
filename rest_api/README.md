@@ -1,28 +1,20 @@
-# REST API - Todo Management
+# Todo List REST API
 
-Εργασία για το μάθημα Υπηρεσιοστρεφές Λογισμικό - Θέμα 2
+REST API για todo lists, φτιαγμένο σε Rails. Θέμα 2 του μαθήματος SaaS.
 
-## Τεχνολογίες
+Χρησιμοποιεί JWT authentication — πρέπει πρώτα να κάνεις signup/login και μετά να στέλνεις το token στα requests.
 
-- Ruby on Rails 8.1.2 (API mode)
-- JWT για authentication
-- RSpec για tests
-- SQLite3
-
-## Εγκατάσταση
+## Εγκατάσταση & Εκτέλεση
 
 ```bash
 bundle install
 rails db:create db:migrate
-```
-
-## Εκτέλεση
-
-```bash
 rails server
 ```
 
-## Testing
+Τρέχει στο `http://localhost:3000`
+
+## Tests
 
 ```bash
 bundle exec rspec
@@ -32,89 +24,63 @@ bundle exec rspec
 
 ### Authentication
 
-**Signup:**
-```bash
-http POST localhost:3000/signup name="John Doe" email="john@example.com" password="password123"
-```
-
-**Login:**
-```bash
-http POST localhost:3000/auth/login email="john@example.com" password="password123"
-```
-
-**Logout:**
-```bash
-http GET localhost:3000/auth/logout "Authorization:Bearer YOUR_TOKEN"
-```
+| Method | Path | Περιγραφή |
+|--------|------|-----------|
+| POST | `/signup` | Εγγραφή νέου χρήστη |
+| POST | `/auth/login` | Login (επιστρέφει token) |
+| GET | `/auth/logout` | Logout |
 
 ### Todos
 
-**List all todos:**
+| Method | Path | Περιγραφή |
+|--------|------|-----------|
+| GET | `/todos` | Παίρνεις όλα τα todos σου |
+| POST | `/todos` | Φτιάχνεις νέο todo |
+| GET | `/todos/:id` | Βλέπεις ένα todo |
+| PUT | `/todos/:id` | Αλλάζεις ένα todo |
+| DELETE | `/todos/:id` | Σβήνεις ένα todo |
+
+### Items (ανήκουν σε todo)
+
+| Method | Path | Περιγραφή |
+|--------|------|-----------|
+| GET | `/todos/:id/items/:iid` | Παίρνεις ένα item |
+| POST | `/todos/:id/items` | Προσθέτεις item σε todo |
+| PUT | `/todos/:id/items/:iid` | Update item |
+| DELETE | `/todos/:id/items/:iid` | Διαγραφή item |
+
+## Παραδείγματα (httpie)
+
+Εγγραφή:
 ```bash
-http GET localhost:3000/todos "Authorization:Bearer YOUR_TOKEN"
+http POST localhost:3000/signup name="Nikos" email="nikolas@gmail.com" password="123456"
 ```
 
-**Create todo:**
+Login (κρατάς το token που σου επιστρέφει):
 ```bash
-http POST localhost:3000/todos title="New Todo" "Authorization:Bearer YOUR_TOKEN"
+http POST localhost:3000/auth/login email="nikolas@gmail.com" password="123456"
 ```
 
-**Get todo:**
+CRUD σε todos:
 ```bash
-http GET localhost:3000/todos/1 "Authorization:Bearer YOUR_TOKEN"
+http GET localhost:3000/todos "Authorization: <token>"
+http POST localhost:3000/todos title="Διάβασμα" "Authorization: <token>"
+http PUT localhost:3000/todos/1 title="Αλλαγμένο" "Authorization: <token>"
+http DELETE localhost:3000/todos/1 "Authorization: <token>"
 ```
 
-**Update todo:**
+CRUD σε items:
 ```bash
-http PUT localhost:3000/todos/1 title="Updated" "Authorization:Bearer YOUR_TOKEN"
+http POST localhost:3000/todos/1/items name="Κεφάλαιο 1" "Authorization: <token>"
+http GET localhost:3000/todos/1/items/1 "Authorization: <token>"
+http PUT localhost:3000/todos/1/items/1 done:=true "Authorization: <token>"
+http DELETE localhost:3000/todos/1/items/1 "Authorization: <token>"
 ```
 
-**Delete todo:**
-```bash
-http DELETE localhost:3000/todos/1 "Authorization:Bearer YOUR_TOKEN"
-```
+## Database
 
-### Todo Items
+Τρεις βασικοί πίνακες:
 
-**Create item:**
-```bash
-http POST localhost:3000/todos/1/items name="Item 1" done:=false "Authorization:Bearer YOUR_TOKEN"
-```
-
-**Get item:**
-```bash
-http GET localhost:3000/todos/1/items/1 "Authorization:Bearer YOUR_TOKEN"
-```
-
-**Update item:**
-```bash
-http PUT localhost:3000/todos/1/items/1 name="Updated" done:=true "Authorization:Bearer YOUR_TOKEN"
-```
-
-**Delete item:**
-```bash
-http DELETE localhost:3000/todos/1/items/1 "Authorization:Bearer YOUR_TOKEN"
-```
-
-## Database Schema
-
-### users
-- name
-- email (unique)
-- password_digest
-
-### todos
-- title
-- created_by_id (foreign key → users)
-
-### items
-- name
-- done (boolean, default: false)
-- todo_id (foreign key → todos)
-
-## Responses
-
-Όλα τα responses είναι σε JSON format.
-
-**Success:** 200, 201, 204
-**Errors:** 401 (Unauthorized), 404 (Not Found), 422 (Validation Error)
+- **users** — name, email, password_digest, auth_token
+- **todos** — title, created_by_id (foreign key σε users)
+- **items** — name, done, todo_id (foreign key σε todos)

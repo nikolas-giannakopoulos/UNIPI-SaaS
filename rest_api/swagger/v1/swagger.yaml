@@ -1,0 +1,388 @@
+---
+openapi: 3.0.1
+info:
+  title: Todo List API
+  version: v1
+  description: REST API για διαχείριση λίστας εκκρεμοτήτων (todo list) με authentication
+paths:
+  "/signup":
+    post:
+      summary: Signup - create new user
+      tags:
+      - Authentication
+      parameters: []
+      responses:
+        '201':
+          description: user created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  auth_token:
+                    type: string
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Nikolas
+                email:
+                  type: string
+                  example: nikolas@gmail.com
+                password:
+                  type: string
+                  example: '123456'
+              required:
+              - name
+              - email
+              - password
+  "/auth/login":
+    post:
+      summary: Login - get auth token
+      tags:
+      - Authentication
+      parameters: []
+      responses:
+        '200':
+          description: login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  auth_token:
+                    type: string
+                  message:
+                    type: string
+        '401':
+          description: invalid credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: nikolas@gmail.com
+                password:
+                  type: string
+                  example: '123456'
+              required:
+              - email
+              - password
+  "/auth/logout":
+    get:
+      summary: Logout
+      tags:
+      - Authentication
+      responses:
+        '200':
+          description: logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  "/todos":
+    get:
+      summary: List all todos
+      tags:
+      - Todos
+      security:
+      - Authorization: []
+      responses:
+        '200':
+          description: returns list of todos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    created_by_id:
+                      type: integer
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+                    items:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                          done:
+                            type: boolean
+                          todo_id:
+                            type: integer
+                          created_at:
+                            type: string
+                            format: date-time
+                          updated_at:
+                            type: string
+                            format: date-time
+        '401':
+          description: not authorized
+    post:
+      summary: Create a todo
+      tags:
+      - Todos
+      security:
+      - Authorization: []
+      parameters: []
+      responses:
+        '201':
+          description: todo created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  title:
+                    type: string
+                  created_by_id:
+                    type: integer
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+        '422':
+          description: validation failed
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Shopping list
+              required:
+              - title
+  "/todos/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Todo ID
+    get:
+      summary: Get a todo
+      tags:
+      - Todos
+      security:
+      - Authorization: []
+      responses:
+        '200':
+          description: todo found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  title:
+                    type: string
+                  created_by_id:
+                    type: integer
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+                  items:
+                    type: array
+        '404':
+          description: todo not found
+    put:
+      summary: Update a todo
+      tags:
+      - Todos
+      security:
+      - Authorization: []
+      parameters: []
+      responses:
+        '200':
+          description: todo updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Updated title
+    delete:
+      summary: Delete a todo and its items
+      tags:
+      - Todos
+      security:
+      - Authorization: []
+      responses:
+        '204':
+          description: todo deleted
+  "/todos/{todo_id}/items":
+    parameters:
+    - name: todo_id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Todo ID
+    post:
+      summary: Create a todo item
+      tags:
+      - Todo Items
+      security:
+      - Authorization: []
+      parameters: []
+      responses:
+        '201':
+          description: item created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  done:
+                    type: boolean
+                  todo_id:
+                    type: integer
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Buy milk
+                done:
+                  type: boolean
+                  example: false
+              required:
+              - name
+  "/todos/{todo_id}/items/{id}":
+    parameters:
+    - name: todo_id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Todo ID
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Item ID
+    get:
+      summary: Get a todo item
+      tags:
+      - Todo Items
+      security:
+      - Authorization: []
+      responses:
+        '200':
+          description: item found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  done:
+                    type: boolean
+                  todo_id:
+                    type: integer
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+        '404':
+          description: item not found
+    put:
+      summary: Update a todo item
+      tags:
+      - Todo Items
+      security:
+      - Authorization: []
+      parameters: []
+      responses:
+        '200':
+          description: item updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Updated item
+                done:
+                  type: boolean
+                  example: true
+    delete:
+      summary: Delete a todo item
+      tags:
+      - Todo Items
+      security:
+      - Authorization: []
+      responses:
+        '204':
+          description: item deleted
+servers:
+- url: http://localhost:3000
+components:
+  securitySchemes:
+    Authorization:
+      type: apiKey
+      name: Authorization
+      in: header
